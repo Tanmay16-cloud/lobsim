@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: gcc-asan-ubsan
+            cmake_flags: >-
+              -DCMAKE_BUILD_TYPE=Debug
+              -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all"
+          - os: ubuntu-latest
+            name: gcc-release
+            cmake_flags: -DCMAKE_BUILD_TYPE=Release
+          - os: windows-latest
+            name: msvc-release
+            cmake_flags: ""
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build ${{ matrix.cmake_flags }}
+      - name: Build
+        run: cmake --build build --config Release --parallel
+        if: matrix.os == 'windows-latest'
+      - name: Build
+        run: cmake --build build --parallel
+        if: matrix.os != 'windows-latest'
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+        if: matrix.os == 'windows-latest'
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+        if: matrix.os != 'windows-latest'
+      - name: Benchmark (smoke)
+        if: matrix.name == 'gcc-release'
+        run: |
+          ./build/bench_book 1000000
+          ./build/bench_pipeline 300000 journal.bin
+          ./build/lobsim_replay journal.bin
+          ./build/lobsim_sim --minutes 60 --journal sim.journal
+          ./build/lobsim_replay sim.journal
+          ./build/lobsim_experiments --quick --out quick-report

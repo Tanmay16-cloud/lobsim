@@ -1,0 +1,10 @@
+/build*/
+/out/
+.vs/
+.vscode/
+CMakeUserPresets.json
+*.exe
+*.pdb
+*.journal
+journal.bin
+quick-report/

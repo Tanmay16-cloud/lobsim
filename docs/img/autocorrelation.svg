@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="22" font-size="14" font-weight="600" fill="#1a1a1a">Autocorrelation of 10 s returns: raw returns vs absolute returns</text>
+<line x1="269.491" y1="36" x2="269.491" y2="312" stroke="#e6e6e6"/>
+<text x="269.491" y="328" text-anchor="middle" fill="#555">10</text>
+<line x1="477.689" y1="36" x2="477.689" y2="312" stroke="#e6e6e6"/>
+<text x="477.689" y="328" text-anchor="middle" fill="#555">20</text>
+<line x1="685.887" y1="36" x2="685.887" y2="312" stroke="#e6e6e6"/>
+<text x="685.887" y="328" text-anchor="middle" fill="#555">30</text>
+<line x1="64" y1="232.772" x2="704" y2="232.772" stroke="#e6e6e6"/>
+<text x="58" y="236.772" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="141.443" x2="704" y2="141.443" stroke="#e6e6e6"/>
+<text x="58" y="145.443" text-anchor="end" fill="#555">0.1</text>
+<line x1="64" y1="50.1143" x2="704" y2="50.1143" stroke="#e6e6e6"/>
+<text x="58" y="54.1143" text-anchor="end" fill="#555">0.2</text>
+<rect x="64" y="36" width="640" height="276" fill="none" stroke="#999"/>
+<line x1="64" y1="232.772" x2="704" y2="232.772" stroke="#666"/>
+<text x="384" y="350" text-anchor="middle" fill="#333">lag (x 10 s)</text>
+<text transform="translate(14,174) rotate(-90)" text-anchor="middle" fill="#333">autocorrelation</text>
+<circle cx="82.1132" cy="195.323" r="3.5" fill="#2a6fdb"/>
+<circle cx="102.933" cy="255.553" r="3.5" fill="#2a6fdb"/>
+<circle cx="123.753" cy="280.441" r="3.5" fill="#2a6fdb"/>
+<circle cx="144.573" cy="266.378" r="3.5" fill="#2a6fdb"/>
+<circle cx="165.392" cy="198.369" r="3.5" fill="#2a6fdb"/>
+<circle cx="186.212" cy="223.536" r="3.5" fill="#2a6fdb"/>
+<circle cx="207.032" cy="229.425" r="3.5" fill="#2a6fdb"/>
+<circle cx="227.852" cy="248.537" r="3.5" fill="#2a6fdb"/>
+<circle cx="248.671" cy="232.903" r="3.5" fill="#2a6fdb"/>
+<circle cx="269.491" cy="244.395" r="3.5" fill="#2a6fdb"/>
+<circle cx="290.311" cy="208.295" r="3.5" fill="#2a6fdb"/>
+<circle cx="311.131" cy="225.917" r="3.5" fill="#2a6fdb"/>
+<circle cx="331.951" cy="221.075" r="3.5" fill="#2a6fdb"/>
+<circle cx="352.77" cy="184.452" r="3.5" fill="#2a6fdb"/>
+<circle cx="373.59" cy="250.32" r="3.5" fill="#2a6fdb"/>
+<circle cx="394.41" cy="224.091" r="3.5" fill="#2a6fdb"/>
+<circle cx="415.23" cy="249.846" r="3.5" fill="#2a6fdb"/>
+<circle cx="436.049" cy="226.423" r="3.5" fill="#2a6fdb"/>
+<circle cx="456.869" cy="222.5" r="3.5" fill="#2a6fdb"/>
+<circle cx="477.689" cy="252.248" r="3.5" fill="#2a6fdb"/>
+<circle cx="498.509" cy="251.017" r="3.5" fill="#2a6fdb"/>
+<circle cx="519.329" cy="297.214" r="3.5" fill="#2a6fdb"/>
+<circle cx="540.148" cy="213.785" r="3.5" fill="#2a6fdb"/>
+<circle cx="560.968" cy="240.857" r="3.5" fill="#2a6fdb"/>
+<circle cx="581.788" cy="224.843" r="3.5" fill="#2a6fdb"/>
+<circle cx="602.608" cy="202.387" r="3.5" fill="#2a6fdb"/>
+<circle cx="623.427" cy="234.629" r="3.5" fill="#2a6fdb"/>
+<circle cx="644.247" cy="238.492" r="3.5" fill="#2a6fdb"/>
+<circle cx="665.067" cy="238.861" r="3.5" fill="#2a6fdb"/>
+<circle cx="685.887" cy="250.823" r="3.5" fill="#2a6fdb"/>
+<rect x="74" y="44" width="12" height="4" fill="#2a6fdb"/>
+<text x="90" y="50" fill="#333">returns</text>
+<circle cx="82.1132" cy="50.7857" r="3.5" fill="#e8590c"/>
+<circle cx="102.933" cy="153.371" r="3.5" fill="#e8590c"/>
+<circle cx="123.753" cy="137.275" r="3.5" fill="#e8590c"/>
+<circle cx="144.573" cy="180.017" r="3.5" fill="#e8590c"/>
+<circle cx="165.392" cy="148.082" r="3.5" fill="#e8590c"/>
+<circle cx="186.212" cy="156.926" r="3.5" fill="#e8590c"/>
+<circle cx="207.032" cy="161.006" r="3.5" fill="#e8590c"/>
+<circle cx="227.852" cy="155.802" r="3.5" fill="#e8590c"/>
+<circle cx="248.671" cy="148.982" r="3.5" fill="#e8590c"/>
+<circle cx="269.491" cy="185.076" r="3.5" fill="#e8590c"/>
+<circle cx="290.311" cy="194.745" r="3.5" fill="#e8590c"/>
+<circle cx="311.131" cy="137.732" r="3.5" fill="#e8590c"/>
+<circle cx="331.951" cy="129.866" r="3.5" fill="#e8590c"/>
+<circle cx="352.77" cy="87.5052" r="3.5" fill="#e8590c"/>
+<circle cx="373.59" cy="183.776" r="3.5" fill="#e8590c"/>
+<circle cx="394.41" cy="204.324" r="3.5" fill="#e8590c"/>
+<circle cx="415.23" cy="206.468" r="3.5" fill="#e8590c"/>
+<circle cx="436.049" cy="194.713" r="3.5" fill="#e8590c"/>
+<circle cx="456.869" cy="194.685" r="3.5" fill="#e8590c"/>
+<circle cx="477.689" cy="200.845" r="3.5" fill="#e8590c"/>
+<circle cx="498.509" cy="185.766" r="3.5" fill="#e8590c"/>
+<circle cx="519.329" cy="175.383" r="3.5" fill="#e8590c"/>
+<circle cx="540.148" cy="208.72" r="3.5" fill="#e8590c"/>
+<circle cx="560.968" cy="227.882" r="3.5" fill="#e8590c"/>
+<circle cx="581.788" cy="220.666" r="3.5" fill="#e8590c"/>
+<circle cx="602.608" cy="174.578" r="3.5" fill="#e8590c"/>
+<circle cx="623.427" cy="177.565" r="3.5" fill="#e8590c"/>
+<circle cx="644.247" cy="175.62" r="3.5" fill="#e8590c"/>
+<circle cx="665.067" cy="218.324" r="3.5" fill="#e8590c"/>
+<circle cx="685.887" cy="206.34" r="3.5" fill="#e8590c"/>
+<rect x="147" y="44" width="12" height="4" fill="#e8590c"/>
+<text x="163" y="50" fill="#333">|returns| (volatility)</text>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="1.5" stroke-dasharray="5 4" points="82.1132,199.416 685.887,199.416 "/>
+<rect x="325" y="44" width="12" height="4" fill="#aaaaaa"/>
+<text x="341" y="50" fill="#333">95% noise band</text>
+<polyline fill="none" stroke="#aaaaaa" stroke-width="1.5" stroke-dasharray="5 4" points="82.1132,266.127 685.887,266.127 "/>
+</svg>
