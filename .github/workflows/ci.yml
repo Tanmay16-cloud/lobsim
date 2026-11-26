@@ -37,7 +37,13 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure
         if: matrix.os == 'windows-latest'
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        # On failure, also surface the key lines as annotations on the run page.
+        run: |
+          if ctest --test-dir build --output-on-failure > ctest.log 2>&1; then tail -3 ctest.log; exit 0; fi
+          cat ctest.log
+          grep -E "runtime error|ERROR: AddressSanitizer|SUMMARY|Failure|Expected|Which is|\(Failed\)" ctest.log \
+            | head -30 | sed 's/^/::error::/'
+          exit 1
         if: matrix.os != 'windows-latest'
       - name: Benchmark (smoke)
         if: matrix.name == 'gcc-release'
