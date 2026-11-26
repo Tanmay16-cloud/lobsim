@@ -1,5 +1,7 @@
 # lobsim
 
+[![CI](https://github.com/Tanmay16-cloud/lobsim/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanmay16-cloud/lobsim/actions/workflows/ci.yml)
+
 A low-latency limit order book matching engine in C++20, and an agent-based
 market simulator built on top of it for market microstructure experiments.
 
