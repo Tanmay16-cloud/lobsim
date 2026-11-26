@@ -17,9 +17,31 @@
 
 #include "lobsim/order_book.hpp"
 
+// AddressSanitizer brings its own operator new and delete, and some
+// allocations keep using them even when this file replaces them, so a
+// replacement delete would free memory it never allocated. Counting
+// allocations means nothing under ASan anyway (it allocates for itself),
+// so there the replacement is left out and these tests are skipped.
+#if defined(__SANITIZE_ADDRESS__)
+#define LOBSIM_UNDER_ASAN 1
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define LOBSIM_UNDER_ASAN 1
+#endif
+#endif
+#ifdef LOBSIM_UNDER_ASAN
+constexpr bool kUnderAsan = true;
+#else
+constexpr bool kUnderAsan = false;
+#endif
+
 namespace {
 bool g_counting = false;
 std::size_t g_allocations = 0;
+}  // namespace
+
+#ifndef LOBSIM_UNDER_ASAN
+namespace {
 
 void* counted_alloc(std::size_t n) {
   if (g_counting) ++g_allocations;
@@ -59,6 +81,7 @@ void operator delete(void* p, std::align_val_t) noexcept { aligned_free(p); }
 void operator delete[](void* p, std::align_val_t) noexcept { aligned_free(p); }
 void operator delete(void* p, std::size_t, std::align_val_t) noexcept { aligned_free(p); }
 void operator delete[](void* p, std::size_t, std::align_val_t) noexcept { aligned_free(p); }
+#endif  // LOBSIM_UNDER_ASAN
 
 namespace lobsim {
 namespace {
@@ -116,6 +139,7 @@ std::size_t allocations_during_workload() {
 }
 
 TEST(Allocation, CounterSeesAllocations) {
+  if constexpr (kUnderAsan) GTEST_SKIP() << "allocation counting is not meaningful under AddressSanitizer";
   g_allocations = 0;
   g_counting = true;
   auto* p = new int(5);
@@ -127,14 +151,17 @@ TEST(Allocation, CounterSeesAllocations) {
 }
 
 TEST(Allocation, SortedVectorLayoutIsAllocationFree) {
+  if constexpr (kUnderAsan) GTEST_SKIP() << "allocation counting is not meaningful under AddressSanitizer";
   EXPECT_EQ(allocations_during_workload<SortedVectorLevels>(), 0u);
 }
 
 TEST(Allocation, ArrayLayoutIsAllocationFree) {
+  if constexpr (kUnderAsan) GTEST_SKIP() << "allocation counting is not meaningful under AddressSanitizer";
   EXPECT_EQ(allocations_during_workload<ArrayLevels>(), 0u);
 }
 
 TEST(Allocation, MapLayoutAllocatesAsExpected) {
+  if constexpr (kUnderAsan) GTEST_SKIP() << "allocation counting is not meaningful under AddressSanitizer";
   EXPECT_GT(allocations_during_workload<MapLevels>(), 0u);
 }
 
